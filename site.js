@@ -78,7 +78,7 @@ const seen = new IntersectionObserver(list => list.forEach(e => {
 document.querySelectorAll(".reveal").forEach(e => seen.observe(e));
 
 // First screen: dots. They make a turning ball and an Amharic word inside the ring, then
-// fly out and draw one picture per project as you scroll. They move away from the mouse.
+// fly out and draw one picture per About slide. They move away from the mouse.
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const stage = $(".stage"), pin = $(".pin"), ring = $(".ring"), canvas = $("#dots"), ctx = canvas.getContext("2d");
 const slides = [$(".hello"), ...document.querySelectorAll(".cap")];
@@ -89,7 +89,7 @@ let W, H, dots = [], pictures = [], word = [], R, rx, ry, scene = -1, mouse = nu
 function fromText(text, size, x, y, n) {
   const c = document.createElement("canvas"); c.width = W; c.height = H;
   const g = c.getContext("2d", { willReadFrequently: true });
-  g.font = `700 ${size}px "Noto Sans Ethiopic"`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(text, x, y);
+  g.font = `800 ${size}px "Schibsted Grotesk", "Noto Sans Ethiopic"`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(text, x, y);
   const px = g.getImageData(0, 0, W, H).data, points = [];
   for (let b = 0; b < H; b += 2) for (let a = 0; a < W; a += 2) if (px[(b * W + a) * 4 + 3] > 128) points.push([a, b]);
   return Array.from({ length: n }, (_, i) => [...points[Math.random() * points.length | 0] ?? [x, y], i % 5 ? i % 2 ? 0 : 3 : 1]);
@@ -150,7 +150,7 @@ function build() {
   const title = $(".about-title"), under = title.offsetTop + title.offsetHeight; // pictures start below the About heading
   const top = Math.max(...CBE), wide = k * .8 / CBE.length;
   pictures = [null,
-    fromText("ሰላም", Math.min((room[1] - under) * .8, k * .27), W / 2, under + (room[1] - under) * .52, n),
+    fromText("NLP", Math.min((room[1] - under) * .95, k * .36), W / 2, under + (room[1] - under) * .52, n),
     Array.from({ length: n }, (_, i) => { const [x, y, c] = [[-.24, .4, 0], [0, .64, 3], [.24, .34, 1]][i % 3]; return [W / 2 + x * k + spread() * k * .13, Math.min(room[2], room[2] * y + spread() * room[2] * .2), c]; }),
     Array.from({ length: n }, (_, i) => { const b = i % CBE.length; return [W / 2 + (b - (CBE.length - 1) / 2) * wide + (Math.random() - .5) * wide * .75, room[3] - Math.random() * CBE[b] / top * room[3] * .82, b === 1 ? 1 : i % 2 ? 0 : 3]; }),
     Array.from({ length: n }, (_, i) => {
@@ -171,8 +171,30 @@ function target(i, t) {
   const d = dots[i], a = d.ba + t / 3800, z = Math.sin(a) * d.br;
   return [rx + Math.cos(a) * d.br * R * .74, ry + d.by * R * .74, z > .55 ? 1 : z > 0 ? 3 : z > -.5 ? 0 : 2];
 }
+
+// About slides: they change by themselves. On a phone a swipe also moves them.
+const STAY = still ? 3000 : 2000; // milliseconds each slide stays (longer for people who turn motion off)
+let pick = 1, since = 0;
+function choose(n) {
+  pick = (n + slides.length - 2) % (slides.length - 1) + 1;
+  since = performance.now();
+  if (still) draw(0);
+}
+function play(t) {
+  if (!scene || t - before > 400) since = t; // start counting when About is on the screen
+  if (t - since > STAY) choose(pick + 1);
+}
+if (still) setInterval(() => { if (scene && onScreen && !document.hidden) choose(pick + 1); }, STAY);
+let touch = null;
+pin.addEventListener("touchstart", e => { touch = e.touches.length === 1 ? e.touches[0] : null; }, { passive: true });
+pin.addEventListener("touchend", e => {
+  if (!touch || !scene) return;
+  const a = e.changedTouches[0].clientX - touch.clientX, b = e.changedTouches[0].clientY - touch.clientY;
+  if (Math.abs(a) > 45 && Math.abs(a) > Math.abs(b) * 1.5) choose(pick + (a < 0 ? 1 : -1));
+}, { passive: true });
+
 function draw(t) {
-  const now = Math.min(slides.length - 1, Math.max(0, Math.round(scrollY / (stage.offsetHeight - H) * (slides.length - 1))));
+  const now = scrollY / (stage.offsetHeight - H) < .5 ? 0 : pick;
   if (now !== scene) {
     scene = now; ring.classList.toggle("off", scene > 0); pin.classList.toggle("in-about", scene > 0);
     slides.forEach((s, i) => { s.classList.toggle("on", i === scene); s.inert = i !== scene; });
@@ -192,17 +214,17 @@ function draw(t) {
 }
 function frame(t) {
   if (onScreen) {
-    draw(t);
+    draw(t); play(t);
     if (!scene) wave(t);
     slow = t - before > 40 && t - before < 400 ? slow + 1 : Math.max(0, slow - 1); // on a slow computer, use fewer dots
     if (slow > 40 && dots.length > 900) { dots = dots.filter((_, i) => i % 3); slow = 0; }
-  }
+  } else since = t;
   before = t; requestAnimationFrame(frame);
 }
 pin.onpointermove = e => { const r = pin.getBoundingClientRect(); mouse = { x: e.clientX - r.left, y: e.clientY - r.top }; };
 pin.onpointerleave = pin.onpointerup = pin.onpointercancel = () => { mouse = null; };
 new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; }).observe(stage);
-document.fonts.load('700 80px "Noto Sans Ethiopic"', "ሰላም").finally(() => {
+Promise.allSettled([document.fonts.load('800 80px "Noto Sans Ethiopic"', "ሰላም"), document.fonts.load('800 80px "Schibsted Grotesk"', "NLP")]).then(() => {
   build(); draw(0);
   new ResizeObserver(() => { build(); if (still) draw(0); }).observe(pin);
   if (still) addEventListener("scroll", () => draw(0), { passive: true }); else requestAnimationFrame(frame);

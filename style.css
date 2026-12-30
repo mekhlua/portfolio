@@ -29,14 +29,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 .btn.ghost{background:none;border-color:#4a4e50}.btn.ghost:hover{border-color:var(--glow);box-shadow:none}
 
 /* first screen: text, ring and dots. It stays in place while the dots change. */
-.stage{position:relative;height:480vh;height:480svh}
-/* About is the moving slides. The menu link lands where the first one is showing. */
-.about-start{position:absolute;top:calc(95vh + 2.35rem);top:calc(95svh + 2.35rem)}
+.stage{position:relative;height:200vh;height:200svh}
+/* About is the second screen: slides that change by themselves, or by swipe on a phone. */
+.about-start{position:absolute;top:calc(90vh + 1.3rem);top:calc(90svh + 1.3rem)}
 .about-title{position:absolute;z-index:1;top:clamp(1rem,3vh,2rem);left:max(clamp(1.1rem,4vw,2.5rem),calc(50% - 39rem + 2.5rem));font-size:clamp(1.7rem,1.1rem + 2.4vw,3rem);opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
 .pin.in-about .about-title{opacity:1;visibility:visible}
+.pin{touch-action:pan-y}
 .pin{position:sticky;top:4.2rem;height:calc(100vh - 4.2rem);height:calc(100svh - 4.2rem);min-height:34rem;overflow:hidden;background:radial-gradient(38rem 30rem at 82% 28%,#1f5b3a66,transparent 70%),radial-gradient(34rem 30rem at 46% 88%,#1f5b3a4d,transparent 70%),radial-gradient(30rem 22rem at 12% 0,#1f5b3a59,transparent 70%)}
 #dots{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .hello,.cap{position:absolute;inset:0;opacity:0;visibility:hidden;transform:translateY(26px);transition:opacity .45s,transform .45s,visibility .45s}
+.cap{transition-duration:.2s}
 .hello.on,.cap.on{opacity:1;visibility:visible;transform:none}
 .hello{display:grid;align-content:center;justify-items:start;gap:clamp(.9rem,2.6vh,1.7rem);pointer-events:none}.hello a{pointer-events:auto}
 .hello>*{max-width:38rem}
@@ -55,7 +57,7 @@ h1 i{display:inline-block;font-style:normal;white-space:pre;will-change:transfor
 .ring b{position:absolute;font-size:1.7rem;color:#3fa56c;line-height:1}
 .ring b:nth-of-type(1){left:-9%;top:4%}.ring b:nth-of-type(2){right:-7%;top:0;color:#7fe0ae}.ring b:nth-of-type(3){left:-15%;bottom:26%;color:#7fe0ae}.ring b:nth-of-type(4){left:3%;bottom:-6%}.ring b:nth-of-type(5){right:-14%;top:44%}
 .open{position:absolute;right:2%;bottom:7%;background:#0e100f;border:1px solid #2c3a32;border-radius:99px;padding:.4rem 1rem;font-weight:600;font-size:1rem;z-index:1}.open:before{content:"";display:inline-block;width:.65rem;height:.65rem;border-radius:50%;background:#3ddc84;margin-right:.55rem}
-.cap{display:grid;align-content:end;justify-items:center;text-align:center;gap:.9rem;padding:0 1.2rem 6.5vh}
+.cap{display:grid;align-content:end;justify-items:center;text-align:center;gap:.9rem;padding:0 1.2rem 7vh}
 .cap h3{font-size:clamp(1.8rem,4.4vw,3.6rem)}.cap p:not(.pill){max-width:36rem;color:var(--soft);font-size:1.15rem}
 
 /* main projects: solid bright cards, white work area */
