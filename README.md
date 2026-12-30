@@ -7,7 +7,6 @@ Open `index.html` in a browser to see it.
 | To change | Edit |
 |---|---|
 | Text, projects, links | `index.html` |
-| About page | `about.html` |
 | Colours and layout | `style.css` (the colours are at the top) |
 | Amharic examples and slider predictions | `tools/`, then run `python3 tools/build_data.py` |
 | Moving dots on the first screen | `site.js`, the part that starts "First screen: dots" |
