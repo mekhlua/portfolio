@@ -147,9 +147,10 @@ function build() {
   R = ring.offsetWidth / 2; rx = ring.offsetLeft + R; ry = ring.offsetTop + R;
   word = fromText("ሰላም", R * .62, rx, ry, n);
   const room = slides.map(s => $(".pill", s).offsetTop - 18); // height free above the text
+  const title = $(".about-title"), under = title.offsetTop + title.offsetHeight; // pictures start below the About heading
   const top = Math.max(...CBE), wide = k * .8 / CBE.length;
   pictures = [null,
-    fromText("ሰላም", Math.min(room[1] * .7, k * .27), W / 2, room[1] * .52, n),
+    fromText("ሰላም", Math.min((room[1] - under) * .8, k * .27), W / 2, under + (room[1] - under) * .52, n),
     Array.from({ length: n }, (_, i) => { const [x, y, c] = [[-.24, .4, 0], [0, .64, 3], [.24, .34, 1]][i % 3]; return [W / 2 + x * k + spread() * k * .13, Math.min(room[2], room[2] * y + spread() * room[2] * .2), c]; }),
     Array.from({ length: n }, (_, i) => { const b = i % CBE.length; return [W / 2 + (b - (CBE.length - 1) / 2) * wide + (Math.random() - .5) * wide * .75, room[3] - Math.random() * CBE[b] / top * room[3] * .82, b === 1 ? 1 : i % 2 ? 0 : 3]; }),
     Array.from({ length: n }, (_, i) => {
@@ -158,6 +159,7 @@ function build() {
       const middle = i % 4 === 1, r = Math.sqrt(Math.random()) * h * (middle ? .12 : .045), u = Math.random() * 7;
       return [W / 2 + (middle ? 0 : px) + Math.cos(u) * r, cy + (middle ? 0 : py) + Math.sin(u) * r, middle ? 3 : i % 11 % 3 ? 0 : 1];
     })];
+  pictures = pictures.map((p, i) => i < 2 ? p : p.map(([x, y, c]) => [x, under + y * (1 - under / room[i]), c]));
   if (dots.length !== n) dots = Array.from({ length: n }, (_, i) => {
     const y = 1 - 2 * (i + .5) / n, a = i * 2.39996; // even spacing on a ball
     return { x: Math.random() * W, y: Math.random() * H, vx: 0, vy: 0, pull: .02 + Math.random() * .03, size: W < 700 ? .9 + Math.random() * .6 : 1.2 + Math.random(), by: y, br: Math.sqrt(1 - y * y), ba: a };
@@ -172,7 +174,7 @@ function target(i, t) {
 function draw(t) {
   const now = Math.min(slides.length - 1, Math.max(0, Math.round(scrollY / (stage.offsetHeight - H) * (slides.length - 1))));
   if (now !== scene) {
-    scene = now; ring.classList.toggle("off", scene > 0);
+    scene = now; ring.classList.toggle("off", scene > 0); pin.classList.toggle("in-about", scene > 0);
     slides.forEach((s, i) => { s.classList.toggle("on", i === scene); s.inert = i !== scene; });
   }
   ctx.clearRect(0, 0, W, H);

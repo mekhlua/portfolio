@@ -29,7 +29,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .btn.ghost{background:none;border-color:#4a4e50}.btn.ghost:hover{border-color:var(--glow);box-shadow:none}
 
 /* first screen: text, ring and dots. It stays in place while the dots change. */
-.stage{height:480vh;height:480svh}
+.stage{position:relative;height:480vh;height:480svh}
+/* About is the moving slides. The menu link lands where the first one is showing. */
+.about-start{position:absolute;top:calc(95vh + 2.35rem);top:calc(95svh + 2.35rem)}
+.about-title{position:absolute;z-index:1;top:clamp(1rem,3vh,2rem);left:max(clamp(1.1rem,4vw,2.5rem),calc(50% - 39rem + 2.5rem));font-size:clamp(1.7rem,1.1rem + 2.4vw,3rem);opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
+.pin.in-about .about-title{opacity:1;visibility:visible}
 .pin{position:sticky;top:4.2rem;height:calc(100vh - 4.2rem);height:calc(100svh - 4.2rem);min-height:34rem;overflow:hidden;background:radial-gradient(38rem 30rem at 82% 28%,#1f5b3a66,transparent 70%),radial-gradient(34rem 30rem at 46% 88%,#1f5b3a4d,transparent 70%),radial-gradient(30rem 22rem at 12% 0,#1f5b3a59,transparent 70%)}
 #dots{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .hello,.cap{position:absolute;inset:0;opacity:0;visibility:hidden;transform:translateY(26px);transition:opacity .45s,transform .45s,visibility .45s}
@@ -41,6 +45,7 @@ h1{font-size:clamp(2.7rem,min(6.6vw,12.5vh),6.2rem);font-weight:800;line-height:
 h1>span{display:block}.name{color:#5cc98f}.name>span{display:block}
 h1 i{display:inline-block;font-style:normal;white-space:pre;will-change:transform}
 .roles{min-width:11.5rem}.roles.typed:after{content:"";display:inline-block;width:2px;height:1.05em;margin-left:3px;vertical-align:-.15em;background:var(--glow)}
+.lead{font-size:clamp(1.08rem,1rem + .5vw,1.4rem);line-height:1.5;color:var(--soft)}
 .actions{display:flex;flex-wrap:wrap;gap:.8rem}
 .social{display:flex;gap:.8rem}.social a{display:grid;place-items:center;width:3rem;height:3rem;border-radius:50%;background:#262829;color:var(--soft);transition:.2s}.social a:hover{background:var(--main);color:#fff;transform:translateY(-3px)}
 .social svg{width:1.3rem;height:1.3rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -51,12 +56,7 @@ h1 i{display:inline-block;font-style:normal;white-space:pre;will-change:transfor
 .ring b:nth-of-type(1){left:-9%;top:4%}.ring b:nth-of-type(2){right:-7%;top:0;color:#7fe0ae}.ring b:nth-of-type(3){left:-15%;bottom:26%;color:#7fe0ae}.ring b:nth-of-type(4){left:3%;bottom:-6%}.ring b:nth-of-type(5){right:-14%;top:44%}
 .open{position:absolute;right:2%;bottom:7%;background:#0e100f;border:1px solid #2c3a32;border-radius:99px;padding:.4rem 1rem;font-weight:600;font-size:1rem;z-index:1}.open:before{content:"";display:inline-block;width:.65rem;height:.65rem;border-radius:50%;background:#3ddc84;margin-right:.55rem}
 .cap{display:grid;align-content:end;justify-items:center;text-align:center;gap:.9rem;padding:0 1.2rem 6.5vh}
-.cap h2{font-size:clamp(1.8rem,4.4vw,3.6rem)}.cap p:not(.pill){max-width:36rem;color:var(--soft);font-size:1.15rem}
-
-/* about */
-.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:1.2rem clamp(1.6rem,4vw,3.6rem);align-items:baseline;padding-top:clamp(4rem,9vw,7rem)}
-.about p{font-size:clamp(1.3rem,1rem + 1.4vw,2.1rem);line-height:1.4;text-wrap:pretty}
-@media (max-width:44rem){.about{grid-template-columns:minmax(0,1fr)}}
+.cap h3{font-size:clamp(1.8rem,4.4vw,3.6rem)}.cap p:not(.pill){max-width:36rem;color:var(--soft);font-size:1.15rem}
 
 /* main projects: solid bright cards, white work area */
 main{padding-top:clamp(4rem,9vw,7rem)}
@@ -202,5 +202,17 @@ footer .links a:hover{background:var(--main)}
  .name b{animation:land .7s calc(var(--i)*45ms) cubic-bezier(.2,1.5,.4,1) backwards,shine 5s calc(1.5s + var(--i)*90ms) ease-in-out infinite}@keyframes shine{0%,22%,100%{color:inherit}10%{color:#eafff4}}
  @keyframes beat{50%{box-shadow:0 0 0 .45rem #3ddc8433}}
 }
+.hello .lead{max-width:34rem}
 @media (max-width:60rem) and (max-height:48rem){.social{display:none}}
 @media (max-width:30rem){.kit li{font-size:.8rem}.pill{font-size:.85rem}.hello .actions{gap:.6rem;flex-wrap:nowrap}.hello .btn{padding:.85rem 1.1rem;white-space:nowrap}}
+
+/* phones and tablets: glows sized to the screen, so they stay in the corners like on a computer */
+@media (max-width:60rem){
+ .pin{background:radial-gradient(62vw 13rem at 100% 24%,#1f5b3a59,transparent 70%),radial-gradient(62vw 13rem at 50% 100%,#1f5b3a4d,transparent 70%),radial-gradient(48vw 10rem at 0 0,#1f5b3a4d,transparent 70%)}
+ .feature{background:radial-gradient(60vw 14rem at 100% 0,#1f5b3a59,transparent 70%),var(--panel)}
+ .flip{background:radial-gradient(60vw 14rem at 0 100%,#1f5b3a59,transparent 70%),var(--panel)}
+ .exp{background:radial-gradient(60vw 24rem at 100% 50%,#1f5b3a40,transparent 75%),#161718}
+ .kit:nth-child(1){background:radial-gradient(75vw 15rem at 0 0,#23804b,transparent 75%),var(--panel)}
+ .kit:nth-child(4){background:radial-gradient(75vw 15rem at 100% 100%,#23804b,transparent 75%),var(--panel)}
+ footer{background:radial-gradient(75vw 16rem at 100% 0,#2e9a5d80,transparent 70%),linear-gradient(120deg,#1a2b21,#1b1d1c)}
+}
